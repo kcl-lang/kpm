@@ -89,7 +89,7 @@ func StoreToFile(filePath string, dataStr string) error {
 // the repo name in 'https://github.com/xxx/kcl1.git' is 'kcl1'.
 func ParseRepoNameFromGitUrl(gitUrl string) string {
 	name := filepath.Base(gitUrl)
-	return name[:len(name)-len(filepath.Ext(name))]
+	return strings.TrimSuffix(name, ".git")
 }
 
 // CreateFileIfNotExist will check whether the file under a certain path 'filePath/fileName' exists,

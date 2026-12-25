@@ -31,6 +31,8 @@ func TestParseRepoNameFromGitUrl(t *testing.T) {
 	assert.Equal(t, ParseRepoNameFromGitUrl("https://test.git"), "test", "ParseRepoNameFromGitUrl failed.")
 	assert.Equal(t, ParseRepoNameFromGitUrl("https://test.git.git"), "test.git", "ParseRepoNameFromGitUrl failed.")
 	assert.Equal(t, ParseRepoNameFromGitUrl("httfsdafps://test.git.git"), "test.git", "ParseRepoNameFromGitUrl failed.")
+	assert.Equal(t, "test.kcl", ParseRepoNameFromGitUrl("https://github.com/org/test.kcl"))
+	assert.Equal(t, "test.kcl", ParseRepoNameFromGitUrl("https://github.com/org/test.kcl.git"))
 }
 
 type TestPath struct {
