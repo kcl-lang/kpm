@@ -175,6 +175,7 @@ func (dr *DepsResolver) Resolve(options ...ResolveOption) error {
 				WithResolveKclMod(kclMod),
 				WithEnableCache(opts.EnableCache),
 				WithCachePath(opts.CachePath),
+				WithOffline(opts.Offline),
 			)
 			if err != nil {
 				return err
