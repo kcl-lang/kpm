@@ -448,6 +448,9 @@ func (d *OciDownloader) Download(opts *DownloadOptions) error {
 			} else {
 				cacheTarPath, err := utils.FindPkgArchive(cacheFullPath)
 				if err != nil && errors.Is(err, utils.PkgArchiveNotFound) {
+					if opts.Offline {
+						return ErrNotFoundAndOffline
+					}
 					reporter.ReportMsgTo(
 						fmt.Sprintf(
 							"downloading '%s:%s' from '%s/%s:%s'",
