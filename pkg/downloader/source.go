@@ -737,7 +737,7 @@ func (s *Source) Hash() (string, error) {
 }
 
 func (g *Git) Hash() (string, error) {
-	gitURL := strings.TrimSuffix(g.Url, filepath.Ext(g.Url))
+	gitURL := strings.TrimSuffix(g.Url, ".git")
 	hash, err := utils.ShortHash(filepath.Dir(gitURL))
 	if err != nil {
 		return "", err
@@ -790,15 +790,15 @@ func (s *Source) LocalPath(root string) string {
 		}
 
 		if s.Git != nil && len(s.Git.Tag) != 0 {
-			gitUrl := strings.TrimSuffix(s.Git.Url, filepath.Ext(s.Git.Url))
+			gitUrl := strings.TrimSuffix(s.Git.Url, ".git")
 			path = fmt.Sprintf("%s_%s", filepath.Base(gitUrl), s.Git.Tag)
 		}
 		if s.Git != nil && len(s.Git.Branch) != 0 {
-			gitUrl := strings.TrimSuffix(s.Git.Url, filepath.Ext(s.Git.Url))
+			gitUrl := strings.TrimSuffix(s.Git.Url, ".git")
 			path = fmt.Sprintf("%s_%s", filepath.Base(gitUrl), s.Git.Branch)
 		}
 		if s.Git != nil && len(s.Git.Commit) != 0 {
-			gitUrl := strings.TrimSuffix(s.Git.Url, filepath.Ext(s.Git.Url))
+			gitUrl := strings.TrimSuffix(s.Git.Url, ".git")
 			path = fmt.Sprintf("%s_%s", filepath.Base(gitUrl), s.Git.Commit)
 		}
 	} else {
