@@ -248,9 +248,10 @@ func fillDepsInfoWithSettings(deps *Dependencies, settings *settings.Settings) e
 		}
 		if dep.Source.SpecOnly() {
 			dep.Source.Oci = &downloader.Oci{
-				Reg:  settings.DefaultOciRegistry(),
-				Repo: utils.JoinPath(settings.DefaultOciRepo(), dep.ModSpec.Name),
-				Tag:  dep.ModSpec.Version,
+				Reg:        settings.DefaultOciRegistry(),
+				Repo:       utils.JoinPath(settings.DefaultOciRepo(), dep.ModSpec.Name),
+				Tag:        dep.ModSpec.Version,
+				RegFromEnv: true,
 			}
 		}
 		dep.FullName = dep.GenDepFullName()
