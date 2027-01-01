@@ -601,9 +601,10 @@ func ParseOpt(opt *opt.RegistryOptions) (*Dependency, error) {
 	}
 	if opt.Registry != nil {
 		ociSource := downloader.Oci{
-			Reg:  opt.Registry.Reg,
-			Repo: opt.Registry.Repo,
-			Tag:  opt.Registry.Tag,
+			Reg:        opt.Registry.Reg,
+			Repo:       opt.Registry.Repo,
+			Tag:        opt.Registry.Tag,
+			RegFromEnv: opt.Registry.RegFromEnv,
 		}
 
 		return &Dependency{

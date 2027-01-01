@@ -315,9 +315,11 @@ func NewOciOptionsFromRef(refStr string, settings *settings.Settings) (*OciOptio
 	reg := settings.DefaultOciRegistry()
 	repo := settings.DefaultOciRepo()
 	tag := ""
+	regFromEnv := false
 
 	ref, err := registry.ParseReference(refStr)
 	if err != nil {
+		regFromEnv = true
 		var pkgName string
 		pkgName, tag, err = ParseOciPkgNameAndVersion(refStr)
 		if err != nil {
@@ -335,10 +337,11 @@ func NewOciOptionsFromRef(refStr string, settings *settings.Settings) (*OciOptio
 	}
 
 	return &OciOptions{
-		Reg:  reg,
-		Repo: repo,
-		Tag:  tag,
-		Ref:  filepath.Base(repo),
+		Reg:        reg,
+		Repo:       repo,
+		Tag:        tag,
+		Ref:        filepath.Base(repo),
+		RegFromEnv: regFromEnv,
 	}, nil
 }
 
@@ -403,6 +406,9 @@ type OciOptions struct {
 	// OCI registry in the format '{Reg}/{Repo}/{Ref}:{Tag}'.
 	// +required
 	Reg string
+	// RegFromEnv is true when Reg is the configured default registry
+	// rather than a host given by the user.
+	RegFromEnv bool
 	// OCI repo in the format '{Reg}/{Repo}/{Ref}:{Tag}'.
 	// +required
 	Repo string

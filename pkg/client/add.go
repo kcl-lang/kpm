@@ -144,9 +144,10 @@ func (c *KpmClient) Add(options ...AddOption) error {
 	// Set the default OCI registry and repo if the source is nil and the package spec is not nil.
 	if depSource.IsNilSource() && !depSource.ModSpec.IsNil() {
 		depSource.Oci = &downloader.Oci{
-			Reg:  c.GetSettings().Conf.DefaultOciRegistry,
-			Repo: utils.JoinPath(c.GetSettings().Conf.DefaultOciRepo, depSource.ModSpec.Name),
-			Tag:  depSource.ModSpec.Version,
+			Reg:        c.GetSettings().Conf.DefaultOciRegistry,
+			Repo:       utils.JoinPath(c.GetSettings().Conf.DefaultOciRepo, depSource.ModSpec.Name),
+			Tag:        depSource.ModSpec.Version,
+			RegFromEnv: true,
 		}
 	}
 

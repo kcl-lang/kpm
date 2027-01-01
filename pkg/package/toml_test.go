@@ -520,6 +520,33 @@ func TestMarshalLockTOMLHostless(t *testing.T) {
 	assert.True(t, strings.Contains(tomlStr, `sum = "abc123"`), "lock must contain sum")
 }
 
+// TestMarshalLockTOMLShortName verifies that the default registry used to resolve
+// `utils = "0.1.0"` is not written to kcl.mod.lock, while a registry declared in
+// kcl.mod is.
+func TestMarshalLockTOMLShortName(t *testing.T) {
+	t.Setenv("KPM_REG", "default.example.com")
+	pkgPath := t.TempDir()
+	err := os.WriteFile(filepath.Join(pkgPath, "kcl.mod"), []byte(`[package]
+name = "short_name"
+version = "0.0.1"
+
+[dependencies]
+utils = "0.1.0"
+pinned = { oci = "oci://pinned.example.com/acme/pinned", tag = "0.2.0" }
+`), 0644)
+	assert.Equal(t, err, nil)
+
+	modfile, err := LoadModFile(pkgPath)
+	assert.Equal(t, err, nil)
+	utils := modfile.Dependencies.Deps.GetOrDefault("utils", TestPkgDependency)
+	assert.Equal(t, utils.Source.Oci.Reg, "default.example.com")
+
+	lock, err := modfile.Dependencies.MarshalLockTOML()
+	assert.Equal(t, err, nil)
+	assert.NotContains(t, lock, "default.example.com")
+	assert.Contains(t, lock, `reg = "pinned.example.com"`)
+}
+
 // TestUnmarshalLockTOMLHostlessRestoresRegFromEnv verifies that loading a lock
 // entry without `reg` sets RegFromEnv=true so subsequent writes remain host-less.
 func TestUnmarshalLockTOMLHostlessRestoresRegFromEnv(t *testing.T) {
