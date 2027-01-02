@@ -1566,12 +1566,12 @@ func testAddWithOciDownloader(t *testing.T) {
 	assert.Equal(t, err, nil)
 	dep := pkg.Dependency{
 		Name:     "helloworld",
-		FullName: "helloworld_0.0.3",
+		FullName: "helloworld_0.1.2",
 		Source: downloader.Source{
 			Oci: &downloader.Oci{
 				Reg:  "ghcr.io",
-				Repo: "zong-zhe/helloworld",
-				Tag:  "0.0.3",
+				Repo: "kcl-lang/helloworld",
+				Tag:  "0.1.2",
 			},
 		},
 	}

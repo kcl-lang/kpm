@@ -1,8 +1,8 @@
 [dependencies]
   [dependencies.helloworld]
     name = "helloworld"
-    full_name = "helloworld_0.0.3"
-    version = "0.0.3"
-    reg = "ghcr.io"
-    repo = "zong-zhe/helloworld"
-    oci_tag = "0.0.3"
+    full_name = "helloworld_0.1.2"
+    version = "0.1.2"
+    sum = "PN0OMEV9M8VGFn1CtA/T3bcgZmMJmOo+RkBrLKIWYeQ="
+    repo = "kcl-lang/helloworld"
+    oci_tag = "0.1.2"

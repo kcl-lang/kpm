@@ -2,6 +2,8 @@ module kcl-lang.io/kpm
 
 go 1.26.0
 
+toolchain go1.26.12
+
 require (
 	cloud.google.com/go/compute/metadata v0.10.0
 	github.com/BurntSushi/toml v1.6.0
