@@ -125,9 +125,10 @@ func (rv *RemoteVisitor) Visit(s *downloader.Source, v visitFunc) error {
 	// For some sources with only the spec, the default registry and repo will be used.
 	if s.SpecOnly() {
 		s.Oci = &downloader.Oci{
-			Reg:  rv.Settings.DefaultOciRegistry(),
-			Repo: utils.JoinPath(rv.Settings.DefaultOciRepo(), s.ModSpec.Name),
-			Tag:  s.ModSpec.Version,
+			Reg:        rv.Settings.DefaultOciRegistry(),
+			Repo:       utils.JoinPath(rv.Settings.DefaultOciRepo(), s.ModSpec.Name),
+			Tag:        s.ModSpec.Version,
+			RegFromEnv: true,
 		}
 	} else if s.Oci != nil && len(s.Oci.Reg) == 0 {
 		// Host-less OCI dependency (e.g. `repo = "org/path/pkg"` in kcl.mod):

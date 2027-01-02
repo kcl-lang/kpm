@@ -73,4 +73,14 @@ func TestResolver(t *testing.T) {
 	sort.Strings(res)
 	assert.Equal(t, len(res), 3)
 	assert.Equal(t, res, expected)
+
+	res = nil
+	err = resolver.Resolve(
+		WithEnableCache(true),
+		WithResolveKclMod(kMod),
+		WithCachePath(t.TempDir()),
+		WithOffline(true),
+	)
+	assert.NoError(t, err)
+	assert.Equal(t, []string{"pkg -> dep1"}, res)
 }

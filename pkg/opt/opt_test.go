@@ -41,6 +41,12 @@ func TestNewRegistryOptionsFromRef(t *testing.T) {
 	assert.Equal(t, opts.Registry.Tag, "latest")
 	assert.Equal(t, opts.Registry.Repo, "kcl-lang/test")
 	assert.Equal(t, opts.Registry.Reg, "ghcr.io")
+	assert.True(t, opts.Registry.RegFromEnv)
+
+	opts, err = NewRegistryOptionsFrom("docker.io/kcllang/test1:0.0.1", settings)
+	assert.Equal(t, err, nil)
+	assert.Equal(t, opts.Registry.Reg, "docker.io")
+	assert.False(t, opts.Registry.RegFromEnv)
 
 	opts, err = NewRegistryOptionsFrom("oci://docker.io/kcllang/test1?tag=0.0.1", settings)
 	assert.Equal(t, err, nil)
