@@ -45,8 +45,8 @@ func testOciDownloader(t *testing.T) {
 		WithSource(Source{
 			Oci: &Oci{
 				Reg:  "ghcr.io",
-				Repo: "zong-zhe/helloworld",
-				Tag:  "0.0.3",
+				Repo: "kcl-lang/helloworld",
+				Tag:  "0.1.2",
 			},
 		}),
 		WithLocalPath(path_oci),
@@ -110,8 +110,8 @@ func testDepDownloaderWhenPackageCacheFolderExistsButEmpty(t *testing.T) {
 		WithSource(Source{
 			Oci: &Oci{
 				Reg:  "ghcr.io",
-				Repo: "zong-zhe/helloworld",
-				Tag:  "0.0.3",
+				Repo: "kcl-lang/helloworld",
+				Tag:  "0.1.2",
 			},
 		}),
 		WithLocalPath(path_local),

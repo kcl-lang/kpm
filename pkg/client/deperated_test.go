@@ -5,7 +5,6 @@ import (
 	"io"
 	"os"
 	"path/filepath"
-	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -58,17 +57,8 @@ func testRunWithGitPackage(t *testing.T, kpmcli *KpmClient) {
 	}()
 }
 
-// testRunWithOciDownloader downloads the public fixture image
-// ghcr.io/zong-zhe/helloworld:0.0.3 to verify the OCI downloader end-to-end.
-//
-// NOTE: This test depends on a third-party OCI artifact and may fail if the
-// registry returns blobs whose advertised Docker-Content-Digest header does
-// not match the computed digest. oras-go v2.6.0 introduced strict
-// Docker-Content-Digest verification in Repository.Blobs().Fetch()
-// (https://github.com/oras-project/oras-go/releases/tag/v2.6.0), which
-// surfaces such mismatches as errors. The fixture image has not been
-// re-published since the upstream change; this test should be migrated to a
-// fixture that the project controls, or to a local OCI registry.
+// testRunWithOciDownloader downloads the project-controlled fixture image
+// ghcr.io/kcl-lang/helloworld:0.1.2 to verify the OCI downloader end-to-end.
 func testRunWithOciDownloader(t *testing.T, kpmCli *KpmClient) {
 	path := getTestDir("test_oci_downloader")
 	kpmCli.DepDownloader = downloader.NewOciDownloader("linux/amd64")
@@ -82,8 +72,10 @@ func testRunWithOciDownloader(t *testing.T, kpmCli *KpmClient) {
 		opt.WithNoSumCheck(true),
 		opt.WithLogWriter(writer),
 	)
-	assert.Equal(t, err, nil)
-	strings.Contains(buf.String(), "downloading 'zong-zhe/helloworld:0.0.3' from 'ghcr.io/zong-zhe/helloworld:0.0.3'")
+	if err != nil {
+		t.Fatalf("OCI run failed: %v", err)
+	}
+	assert.Contains(t, buf.String(), "downloading 'kcl-lang/helloworld:0.1.2' from 'ghcr.io/kcl-lang/helloworld:0.1.2'")
 	assert.Equal(t, res.GetRawYamlResult(), "The_first_kcl_program: Hello World!")
 }
 
